@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ResultIQ</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="login-screen">
+  <div class="login-box">
+    <h1>ResultIQ</h1>
+
+    <input type="text" id="ln" placeholder="Enter Name" class="form-control mb-3"/>
+
+    <input type="password" id="lp" placeholder="Enter Password" class="form-control mb-3"/>
+
+    <button class="btn btn-primary w-100" onclick="doLogin()">Login</button>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app" style="display:none">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <h2>ResultIQ</h2>
+
+    <button onclick="showPage('dashboard')">Dashboard</button>
+    <button onclick="showPage('results')">Results</button>
+    <button onclick="showPage('analysis')">Analysis</button>
+    <button onclick="showPage('ai')">AI Insights</button>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <!-- DASHBOARD -->
+    <div id="dashboard" class="page active">
+      <h2>Dashboard</h2>
+
+      <div class="row g-3">
+
+        <div class="col-md-3">
+          <div class="card-box">
+            <h4>Percentage</h4>
+            <h1 id="percentage">0%</h1>
+          </div>
+        </div>
+
+        <div class="col-md-3">
+          <div class="card-box">
+            <h4>Grade</h4>
+            <h1 id="grade">-</h1>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="chart-box mt-4">
+        <canvas id="subjectChart"></canvas>
+      </div>
+    </div>
+
+    <!-- RESULTS -->
+    <div id="results" class="page">
+
+      <h2>Enter Results</h2>
+
+      <input type="text" id="subject" placeholder="Subject" class="form-control mb-2"/>
+
+      <input type="number" id="marks" placeholder="Marks" class="form-control mb-2"/>
+
+      <button class="btn btn-success" onclick="addResult()">Add Result</button>
+
+      <table class="table mt-4">
+        <thead>
+          <tr>
+            <th>Subject</th>
+            <th>Marks</th>
+          </tr>
+        </thead>
+
+        <tbody id="resultTable"></tbody>
+      </table>
+
+    </div>
+
+    <!-- ANALYSIS -->
+    <div id="analysis" class="page">
+      <h2>Performance Analysis</h2>
+
+      <div id="analysisText"></div>
+    </div>
+
+    <!-- AI -->
+    <div id="ai" class="page">
+
+      <h2>AI Insights</h2>
+
+      <button class="btn btn-primary" onclick="generateAI()">
+        Generate AI Analysis
+      </button>
+
+      <div id="aiText" class="mt-4"></div>
+
+    </div>
+
+  </div>
+</div>
+
+<!-- Bootstrap -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Chart JS -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- JS FILES -->
+<script src="js/script.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/ai.js"></script>
+
+</body>
+</html>
